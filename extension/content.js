@@ -6,6 +6,7 @@
   globalThis.__fxgptResourceBridgeStarted = true;
   const barId = 'fxgpt-resource-bridge';
   let show = false, attach = false, pending = null, snapshot = null, error = '', next = 0, blocked = 0;
+  let strategyPath = '', strategyBlock = '';
   let host, button, lastEditor, mountTimer, resetTimer;
   function removeObsoleteBars() {
     // Even duplicate ids must all be found. The bar has no light DOM.
@@ -134,6 +135,25 @@
     tick();
   }
   browser.runtime.onMessage.addListener(message => {
+    if (message?.type === 'rb-mode-strategy-v1') {
+      if (message.path !== location.pathname || typeof message.block !== 'string' || message.block.length > 12500)
+        return Promise.resolve({state:'stale'});
+      strategyPath = message.path;
+      strategyBlock = message.block;
+      return Promise.resolve({state:'ok',attach});
+    }
+    if (message?.type === 'rb-mode-quota-v1') {
+      if (document.hidden) return Promise.resolve({state:'hidden'});
+      // Share the existing reader, in-flight request and retry limits.
+      if (!pending && now() >= next) refresh(true);
+      const s = status();
+      if (s.busy || !s.snapshot) return Promise.resolve({state:s.busy?'busy':'unknown'});
+      const [h,w] = s.snapshot.base.rows;
+      if (!h || !w) return Promise.resolve({state:'partial'});
+      const expiry = Math.min(s.snapshot.at+90000, ...[s.snapshot.base,...s.snapshot.extra]
+        .flatMap(g=>g.rows.map(r=>r?.reset || Infinity)));
+      return Promise.resolve({state:'ok',h:h.left,w:w.left,at:s.snapshot.at,expiry});
+    }
     if (message?.type === 'rb-read') return Promise.resolve(status());
     if (message?.type === 'rb-refresh') return refresh(true).then(status);
     return undefined;
@@ -143,7 +163,11 @@
     if (changes.attach) applyConsent(changes.attach.newValue === true);
     if (changes.show) configure(changes.show.newValue !== false);
   });
-  const updateFeedback = installFeedback(() => Quota.feedback(status().snapshot,now()), result => {
+  const updateFeedback = installFeedback(() => {
+    const quotaLine=Quota.feedback(status().snapshot,now());
+    const block=strategyPath===location.pathname?strategyBlock:'';
+    return block?quotaLine+'\n\n'+block:quotaLine;
+  }, result => {
     const t = new Date();
     outcome = [t.getHours(),t.getMinutes(),t.getSeconds()].map(n => String(n).padStart(2,'0')).join(':')+'　'+result;
   });

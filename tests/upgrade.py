@@ -49,8 +49,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
  install(old[1])
  assert count('0.2.0')==2
  install(P/'extension')
- assert count('0.2.2')==1
- assert bars.get_attribute('data-rb-version')=='0.2.2'
+ assert count('0.2.4')==1
+ assert bars.get_attribute('data-rb-version')=='0.2.4'
  before=calls.count('/backend-api/wham/usage')
  bars.tap()
  page.wait_for_timeout(500)
@@ -58,5 +58,5 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
  assert page.locator('#meter').inner_text()=='123456'
  assert page.locator('#prompt-textarea').inner_text()=='下書き'
  install(P/'extension')
- assert count('0.2.2 reinstall')==1
+ assert count('0.2.4 reinstall')==1
  b.close()

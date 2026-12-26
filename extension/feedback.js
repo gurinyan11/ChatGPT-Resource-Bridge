@@ -67,12 +67,20 @@ function installFeedback(makeLine, report) {
     const plain = editor instanceof HTMLTextAreaElement;
     const text = plain ? editor.value : editor.textContent;
     if (!text.replace(/[\s\u200B\uFEFF]/gu,'')) {report('本文なし・付加せず');return;}
-    const last = added.get(editor), line = makeLine();
+    const last = added.get(editor);
+    let line = makeLine(), baseLine = '';
     const previous = last && text.endsWith(last.line) &&
       (plain ? text.endsWith('\n\n'+last.line) :
         last.node === editor.lastChild && last.node.textContent === last.line);
-    if (previous && last.line === line) return;
-    if (!previous && /\[Resource Bridge: (?:5時間枠|残量取得不能)[^\r\n\]]*\]\s*$/u.test(text)) {
+    if (previous && (last.baseLine || last.line === line)) return;
+    const quotaTail = !previous && text.match(/(\[Resource Bridge: [^\r\n\]]*\])\s*$/u);
+    const strategyAt = line.indexOf('\n\n[作戦: ');
+    if (quotaTail && strategyAt >= 0) {
+      // A quota-only draft may have survived a page reload. Keep its existing
+      // quota value and append only the new strategy block through this path.
+      baseLine = quotaTail[1];
+      line = line.slice(strategyAt+2);
+    } else if (!previous && /\[Resource Bridge: [^\r\n\]]*\](?:\s*\n\s*\[作戦: [^\r\n\]]+\][\s\S]*?\[\/作戦\])?\s*$/u.test(text)) {
       report('末尾に付加済み'); return;
     }
     inserting = true;
@@ -100,7 +108,7 @@ function installFeedback(makeLine, report) {
         }
         editor.append(...parts);
       }
-      const record = {line,node,parts};
+      const record = {line,node,parts,...(baseLine?{baseLine}:{})};
       added.set(editor,record);
       notify(editor,line);
       const visible = (plain ? editor.value : editor.textContent).endsWith(line);

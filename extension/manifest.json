@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "ChatGPT Resource Bridge",
-  "version": "0.2.2",
-  "description": "ChatGPT の入力欄付近に、5時間・週間の残量とリセットまでの時間を表示します。希望時に送信文の末尾に残量を付加します。",
+  "version": "0.2.4",
+  "description": "ChatGPT の入力欄付近に利用枠を表示し、希望時に残量と Mode Control の作戦を送信文へ付加します。",
   "permissions": ["storage"],
   "host_permissions": ["https://chatgpt.com/*"],
   "browser_specific_settings": {

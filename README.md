@@ -6,11 +6,35 @@ ChatGPT の入力欄の上に **5時間枠と週間枠の残量** を表示し�
 
 [導入と更新](docs/INSTALL.md) ｜ [仕組みとプライバシー](docs/DESIGN.md) ｜ [ビルドと試験](docs/BUILD.md) ｜ [変更履歴](RELEASE.md)
 
-## ダウンロード · v0.2.2
+## ダウンロード · v0.2.4
 
-**[Firefox 用の Mozilla 署名済み XPI をダウンロード](https://github.com/gurinyan11/ChatGPT-Resource-Bridge/raw/refs/heads/main/downloads/v0.2.2/f5c9e666726c423c8ccf-0.2.2.xpi)**
+[AMO 提出用 ZIP](downloads/v0.2.4/ChatGPT-Resource-Bridge-v0.2.4-AMO.zip) ｜ [ソース ZIP](downloads/v0.2.4/ChatGPT-Resource-Bridge-v0.2.4-source.zip) ｜ [SHA-256 一覧](downloads/v0.2.4/SHA256SUMS)
 
-[ソース ZIP](https://github.com/gurinyan11/ChatGPT-Resource-Bridge/raw/refs/heads/main/downloads/v0.2.2/ChatGPT-Resource-Bridge-v0.2.2-source.zip) ｜ [AMO 提出用 ZIP](https://github.com/gurinyan11/ChatGPT-Resource-Bridge/raw/refs/heads/main/downloads/v0.2.2/ChatGPT-Resource-Bridge-v0.2.2-AMO.zip) ｜ [SHA-256 一覧](downloads/v0.2.2/SHA256SUMS)
+v0.2.4 の ZIP は未署名です。Firefox に導入する際は、既存アドオンの新バージョンとして AMO に提出し、署名済み XPI を取得してください。
+
+過去の配布物は [v0.2.3](downloads/v0.2.3/) と [v0.2.2](downloads/v0.2.2/) にあります。v0.2.2 には署名済み XPI を収録しています。
+
+## v0.2.4 · 作戦文の一括付加
+
+Mode Control v0.1.10 から現在のタブ用作戦ブロックを受け取り、残量行と同じ末尾追加処理でまとめて付加します。Resource Bridge 側の「送信時に残量を自動付加」が有効な場合に限り、次のように送信されます。
+
+```text
+[Resource Bridge: 5時間枠残52%（12/22 22:10 リセット） / 週間枠残81%（12/28 12:00 リセット）]
+
+[作戦: いのちだいじに]
+作戦の指示文
+[/作戦]
+```
+
+作戦設定は Mode Control が保持します。Resource Bridge は受け取った作戦文をストレージへ保存せず、メッセージ本文に組み立てます。作戦文のないときは従来どおり残量情報だけを付加します。
+
+両拡張を更新した後、ChatGPT タブを再読み込みしてください。作戦設定を使う場合は Mode Control v0.1.10 と Resource Bridge v0.2.4 の組み合わせが必要です。
+
+## v0.2.3 · Mode Control との連携
+
+既存の v0.2.2 から同じ ID で更新します。配布準備用の未署名 ZIP です。以前の XPI では連携機能は使えません。
+
+ChatGPT Mode Control v0.1.0 が同じタブから要求したときだけ、5時間枠・週間枠の残量、取得時刻、有効期限、取得状態を Firefox 内で渡します。両方の表示・付加設定がオフでも、相手の自動制御が有効なら既存の取得処理を使用します。設定自体は変更しません。
 
 Firefox for Android 向けの独立した拡張です。ほかの拡張や Android アプリは不要です。AMO 用 ZIP は署名申請用、ソース ZIP は開発用です。
 
@@ -23,7 +47,7 @@ ChatGPT にログインし、Firefox の拡張機能メニューから **ChatGPT
 | 入力欄の上に常時表示 | ON | 残量と5時間枠のリセットまでの時間を表示。バーをタップすると再取得 |
 | 送信時に残量を自動付加 | OFF | Firefox で権限を許可すると、送信する文章の末尾に残量を追加 |
 
-表示を OFF にして自動付加だけ使うこともできます。両方 OFF のときは設定画面から手動で取得できます。
+表示を OFF にして自動付加だけ使うこともできます。両方 OFF のときも設定画面から手動で取得できます。
 
 ### 自動付加を使った送信例
 

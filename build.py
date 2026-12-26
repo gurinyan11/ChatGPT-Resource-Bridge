@@ -18,7 +18,7 @@ for tag, paths, root in [('AMO',files,ext), ('source',source,base)]:
     out = outdir / f'ChatGPT-Resource-Bridge-v{version}-{tag}.zip'
     with ZipFile(out,'w') as z:
         for path in paths:
-            entry=ZipInfo(path.relative_to(root).as_posix(),(2026,12,22,0,0,0))
+            entry=ZipInfo(path.relative_to(root).as_posix(),(2026,12,23,0,0,0))
             entry.external_attr=0o100644 << 16
             z.writestr(entry,path.read_bytes(),compress_type=ZIP_DEFLATED,compresslevel=9)
     with ZipFile(out) as z:

@@ -10,10 +10,10 @@ python3 build.py
 
 Python 3 の標準ライブラリだけで `dist/` に2つの ZIP を作ります。
 
-- `ChatGPT-Resource-Bridge-v0.2.2-AMO.zip` は拡張本体のみを収録します。Mozilla への署名申請用です。
-- `ChatGPT-Resource-Bridge-v0.2.2-source.zip` は拡張本体、テスト、ビルドスクリプト、文書、ライセンスを収録します。
+- `ChatGPT-Resource-Bridge-v0.2.4-AMO.zip` は拡張本体のみを収録します。Mozilla への署名申請用です。
+- `ChatGPT-Resource-Bridge-v0.2.4-source.zip` は拡張本体、テスト、ビルドスクリプト、文書、ライセンスを収録します。
 
-ビルド時に署名済み XPI は生成されません。公開済みの配布物は [downloads/v0.2.2](https://github.com/gurinyan11/ChatGPT-Resource-Bridge/tree/main/downloads/v0.2.2) にあります。ファイル一式のダウンロード後、そのディレクトリで `sha256sum -c SHA256SUMS` を実行すると各ファイルを照合できます。
+ビルド時に署名済み XPI は生成されません。
 
 ## テスト
 
@@ -43,4 +43,4 @@ Firefox の一時プロファイルで、タッチ操作を有効にした 400×
 RB_ARCHIVES_DIR=/path/to/archives python3 tests/upgrade.py
 ```
 
-タブを開いたまま v0.1.0、v0.2.0、v0.2.2、v0.2.2 再適用の順で一時インストールします。バーの本数が順に 1、2、1、1 となり、下書きと隣接要素が維持されることを検査します。
+タブを開いたまま v0.1.0、v0.2.0、v0.2.4、v0.2.4 再適用の順で一時インストールします。バーの本数が順に 1、2、1、1 となり、下書きと隣接要素が維持されることを検査します。
