@@ -13,7 +13,7 @@ Python 3 の標準ライブラリだけで `dist/` に2つの ZIP を作りま�
 - `ChatGPT-Resource-Bridge-v0.2.4-AMO.zip` は拡張本体のみを収録します。Mozilla への署名申請用です。
 - `ChatGPT-Resource-Bridge-v0.2.4-source.zip` は拡張本体、テスト、ビルドスクリプト、文書、ライセンスを収録します。
 
-ビルド時に署名済み XPI は生成されません。
+ビルド時に署名済み XPI は生成されません。配布済みの署名済み XPI は [v0.2.4](../downloads/v0.2.4/) に収録しています。各配布ディレクトリで `sha256sum -c SHA256SUMS` を実行すると内容を照合できます。
 
 ## テスト
 

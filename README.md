@@ -8,11 +8,11 @@ ChatGPT の入力欄の上に **5時間枠と週間枠の残量** を表示し�
 
 ## ダウンロード · v0.2.4
 
-[AMO 提出用 ZIP](downloads/v0.2.4/ChatGPT-Resource-Bridge-v0.2.4-AMO.zip) ｜ [ソース ZIP](downloads/v0.2.4/ChatGPT-Resource-Bridge-v0.2.4-source.zip) ｜ [SHA-256 一覧](downloads/v0.2.4/SHA256SUMS)
+[署名済み XPI](downloads/v0.2.4/f5c9e666726c423c8ccf-0.2.4.xpi) ｜ [AMO 提出用 ZIP](downloads/v0.2.4/ChatGPT-Resource-Bridge-v0.2.4-AMO.zip) ｜ [ソース ZIP](downloads/v0.2.4/ChatGPT-Resource-Bridge-v0.2.4-source.zip) ｜ [SHA-256 一覧](downloads/v0.2.4/SHA256SUMS)
 
-v0.2.4 の ZIP は未署名です。Firefox に導入する際は、既存アドオンの新バージョンとして AMO に提出し、署名済み XPI を取得してください。
+Firefox への導入には署名済み XPI を使用します。AMO 提出用 ZIP とソース ZIP は未署名です。
 
-過去の配布物は [v0.2.3](downloads/v0.2.3/) と [v0.2.2](downloads/v0.2.2/) にあります。v0.2.2 には署名済み XPI を収録しています。
+過去の配布物は [v0.2.3](downloads/v0.2.3/) と [v0.2.2](downloads/v0.2.2/) にあります。いずれの版にも署名済み XPI を収録しています。
 
 ## v0.2.4 · 作戦文の一括付加
 
@@ -32,7 +32,7 @@ Mode Control v0.1.10 から現在のタブ用作戦ブロックを受け取り�
 
 ## v0.2.3 · Mode Control との連携
 
-既存の v0.2.2 から同じ ID で更新します。配布準備用の未署名 ZIP です。以前の XPI では連携機能は使えません。
+既存の v0.2.2 から同じ ID で更新できます。[署名済み XPI](downloads/v0.2.3/f5c9e666726c423c8ccf-0.2.3.xpi) を収録しています。v0.2.2 では連携機能は使えません。
 
 ChatGPT Mode Control v0.1.0 が同じタブから要求したときだけ、5時間枠・週間枠の残量、取得時刻、有効期限、取得状態を Firefox 内で渡します。両方の表示・付加設定がオフでも、相手の自動制御が有効なら既存の取得処理を使用します。設定自体は変更しません。
 
